@@ -1,11 +1,68 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>My New Hugo Site</title>
+    <title>Bosscang Blog</title>
     <link>http://localhost:1313/</link>
-    <description>Recent content on My New Hugo Site</description>
+    <description>Recent content on Bosscang Blog</description>
     <generator>Hugo</generator>
     <language>en-us</language>
+    <lastBuildDate>Sun, 07 Jan 2018 21:35:40 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>中国球王 夏文良</title>
+      <link>http://localhost:1313/posts/2020-10-07-xiawenliang/</link>
+      <pubDate>Sun, 07 Jan 2018 21:35:40 +0800</pubDate>
+      <guid>http://localhost:1313/posts/2020-10-07-xiawenliang/</guid>
+      <description>&lt;p&gt;唤&lt;strong&gt;夏文良&lt;/strong&gt;作球王，绝对不是中国球迷的戏谑，他就是中国的球王，放眼亚洲也能当此殊荣。可惜的是终其职业生涯19载，没能去欧洲五大联赛一试身手，实在是一大憾事。&lt;/p&gt;&#xA;&lt;p&gt;时间回到2018-19赛季，夏文良向世界证明，中国足球一样拥有天才！17岁的夏文良，踢出了27场23球20助攻的成绩，带领苏宁勇夺中超冠军，并一举囊括了当年中超&lt;strong&gt;本土最佳射手&lt;/strong&gt;，&lt;strong&gt;中超年度最佳球员&lt;/strong&gt;，&lt;strong&gt;中超最受欢迎本土球员&lt;/strong&gt;三个奖项。对于一个未满18岁的小将，不可不谓天才。他是上天赐予当时处于历史低谷的中国足球的礼物。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>用分治找出落单的数</title>
+      <link>http://localhost:1313/posts/2018-01-07-single-number/</link>
+      <pubDate>Sun, 07 Jan 2018 21:35:40 +0800</pubDate>
+      <guid>http://localhost:1313/posts/2018-01-07-single-number/</guid>
+      <description>&lt;p&gt;&lt;a href=&#34;http://www.lintcode.com/zh-cn/problem/single-number/&#34;&gt;落单的数&lt;/a&gt;是一道很有趣的算法题，题目如下&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;给出2*n + 1 个的数字，除其中一个数字之外其他每个数字均出现两次，找到这个数字。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;\(O(N^2)\)的解法是显而易见的，如果加上时间复杂度 \(O(N)\)的限制，问题就有些麻烦，好在我们可以使用HashMap来满足要求，但再加上空间复杂度\(O(1)\)的要求，这道题目就变得棘手了。&#xA;此题最常见也是最经典的解法是使用&lt;em&gt;异或&lt;/em&gt;运算，这是一个很有技巧的方法，涉及到异或运算的性质，如果你不了解异或运算，那不妨参考下使用分治算法的解法。毕竟相比之下，分治的思想更深入人心。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>FIFA Online 3 强化概率模型推导</title>
+      <link>http://localhost:1313/posts/2017-10-26-fifaol3/</link>
+      <pubDate>Thu, 26 Oct 2017 21:35:40 +0800</pubDate>
+      <guid>http://localhost:1313/posts/2017-10-26-fifaol3/</guid>
+      <description>&lt;p&gt;今年4月24日，腾讯游戏公布了 FIFA Online 3 的强化概率（&lt;a href=&#34;http://eafifa.qq.com/webplat/info/news_version3/6241/6242/6243/m4639/201704/576522.shtml&#34;&gt;原文链接&lt;/a&gt;）。这份公式首先写的十分晦涩，总结下来已经公布的强化概率如下表所示:&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;http://localhost:1313/img/fifaol3_1.png&#34; alt=&#34;enter image description here&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;其次，不知是出于什么目的，腾讯没有公布3+2，4+2，4+3，以及5强以上的所有强化概率，因此本文将首先探讨这个游戏背后的强化概率模型，并对5强以上的强化概率进行预测。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>大酋长的脱非入欧之旅</title>
+      <link>http://localhost:1313/posts/2017-04-08-lengendaryitems/</link>
+      <pubDate>Sat, 08 Apr 2017 21:35:40 +0800</pubDate>
+      <guid>http://localhost:1313/posts/2017-04-08-lengendaryitems/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;题目链接：&lt;a href=&#34;http://hihocoder.com/problemset/problem/1489&#34;&gt;#1489 : Legendary Items&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;问题描述&#34;&gt;问题描述&lt;/h2&gt;&#xA;&lt;p&gt;本题介绍了一个很实用的游戏物品获取机制，每当玩家完成一个任务，会有一定的概率获取一件传说装备，虽然题目中是通过完成任务来获取传说装备，但同样适用类似于通过开卡包来获得 SSR 卡的游戏。&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;玩家的初始获取概率为 \(P\).&lt;/li&gt;&#xA;&lt;li&gt;每失败一次，获取概率会在当前基础上提高 \(Q \)但最高不会超过\(100\%\).&lt;/li&gt;&#xA;&lt;li&gt;每获得一件传说装备，获取概率变为\(\lfloor {P \over {2^I}} \rfloor \)，其中\(I\)是玩家当前获得的传说装备总数.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;该机制的特点保证了：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;玩家获取传说装备总是越来越难&lt;/li&gt;&#xA;&lt;li&gt;玩家只要不停的完成任务，总是能获取传说装备&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;求解，在已知\(P, Q\)的情况下，一个玩家集齐\(N\)件传说装备所需要完成的任务数的期望值。也就是问一个非洲大酋长要想集齐 SSR，需要开多少个卡包呢。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>炉石竞技场 我能混几场</title>
+      <link>http://localhost:1313/posts/2017-03-04-hearthstone/</link>
+      <pubDate>Sat, 04 Mar 2017 21:35:40 +0800</pubDate>
+      <guid>http://localhost:1313/posts/2017-03-04-hearthstone/</guid>
+      <description>&lt;p&gt;某玩家沉迷炉石不能自拔，虽然实力只有贴吧水平。今天他提出了一个小问题：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&amp;ldquo;如果我的胜率是50%，那我能在竞技场里赢几场？&amp;rdquo;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+    </item>
+    <item>
+      <title>如何提出对人类很简单而对电脑很难的科学问题</title>
+      <link>http://localhost:1313/posts/2017-01-05-ai/</link>
+      <pubDate>Thu, 05 Jan 2017 21:35:40 +0800</pubDate>
+      <guid>http://localhost:1313/posts/2017-01-05-ai/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;文献：[1] Ernest Davis. How to Write Science Questions that Are Easy for People and Hard for Computers[J]. AI Magazine, 2016, 37(1): 13-22&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;1-标题与概要&#34;&gt;1 标题与概要&lt;/h2&gt;&#xA;&lt;p&gt;  标题：&lt;strong&gt;如何提出对人类很简单而对电脑很难的科学问题&lt;/strong&gt;&#xA;  概要：如何衡量一个 AI 的智能化程度，是一个很有挑战性的问题。本文作者提出构造了一种测试，测试所用的题目对人类来说并不困难，但是对电脑来说却相反。在论文中，作者讨论了构造这类题目的方法，并将这些题目按难度分为两种：一种是相当于小学四年级水平，另一种相当于高中水平。对于前一种难度相对较低的题目，作者认为 AI 需要有对时间概念、虚构情节、因果关系、人体结构等知识的理解；对于后一种难度的题目，则需要 AI 将科学知识与实验经验相结合。作者指出这套测试方法比现有的标准化测试方法，例如 SAT 和 New York Regents 测试更有意义，因为现有的测试中所采用的题目都是为了难倒人类而设计的，这些题目往往忽略了许多对电脑很难但对人类很简单的因素。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>随机生成合法字符</title>
+      <link>http://localhost:1313/posts/2016-12-29-randomchar/</link>
+      <pubDate>Thu, 29 Dec 2016 12:15:10 +0800</pubDate>
+      <guid>http://localhost:1313/posts/2016-12-29-randomchar/</guid>
+      <description>&lt;p&gt;将大小写字母与阿拉伯数字称为“合法字符”，如何随机生成这些字符呢?&lt;br&gt;&#xA;显然，合法字符包含 0 ~ 9, A ~ Z, a ~ z 共计 62 个字符，但这些字符在 ASCII 码表中是不连续的，若用 \(x,x\in [0,61]\) 表示随机生成数，\(f(x)\)表示合法字符的 ASCII 编码值，则其函数关系为以下分段函数：&lt;/p&gt;&#xA;$$&#xA;f(x) =&#xA;\begin{cases}&#xA;x+48,&amp; \text{$0 \le x &lt; 10$} \\\\&#xA;x+48+7,&amp; \text{$10 \le x &lt; 36$} \\\\&#xA;x+48+7+6,&amp; \text{$36 \le x \le 61$}&#xA;\end{cases}&#xA;$$</description>
+    </item>
+    <item>
+      <title>如何评价 Flappy bird 玩家的游戏水平</title>
+      <link>http://localhost:1313/posts/2016-10-10-flppybird/</link>
+      <pubDate>Mon, 10 Oct 2016 21:35:40 +0800</pubDate>
+      <guid>http://localhost:1313/posts/2016-10-10-flppybird/</guid>
+      <description>&lt;p&gt;&lt;img src=&#34;http://localhost:1313/img/flappybird.jpg&#34; alt=&#34;enter image description here&#34;&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;问题来源&#34;&gt;问题来源：&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://en.wikipedia.org/wiki/Flappy_Bird&#34;&gt;Flappy bird&lt;/a&gt;之类的游戏有一个共同的特点，及玩家的目标是闯过尽量多的关卡，而每个关卡的难度几乎是一样的，不会随着游戏进行显著提高，姑且将此类游戏称之为“连续生存模型”。&#xA;那么如何评价一个玩家的水平呢？此类游戏几乎都使用记录历史最佳成绩的方式，这种方式有很强的刺激作用，不同的玩家之间会比较各自的最佳成绩，而玩家自己则会不断试图突破自己的最佳成绩。&#xA;但是，最佳成绩的偶然性很大，某次的“超神”发挥之后可能很久都不会达到这样的成绩。不难想到另一个方法是取玩家游戏成绩的平均值，但取平均值会带来评价标准无上限的问题，平均成绩1000的玩家和平均成绩2000的玩家，水平究竟相差多少呢。&#xA;那么一个玩家该如何在此类游戏中判断自己的实际水平，又或者说，玩家在开始一局新游戏前应该对此次游戏成绩抱有怎样的期望呢？&lt;/p&gt;</description>
+    </item>
   </channel>
 </rss>

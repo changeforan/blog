@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>FIFA Online 3 强化概率模型推导 | Bosscang Blog</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="今年4月24日，腾讯游戏公布了 FIFA Online 3 的强化概率（原文链接）。这份公式首先写的十分晦涩，总结下来已经公布的强化概率如下表所示:
+
+其次，不知是出于什么目的，腾讯没有公布3&#43;2，4&#43;2，4&#43;3，以及5强以上的所有强化概率，因此本文将首先探讨这个游戏背后的强化概率模型，并对5强以上的强化概率进行预测。">
+    <meta name="generator" content="Hugo 0.152.2">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/posts/2017-10-26-fifaol3/">
+    
+
+    <meta property="og:url" content="http://localhost:1313/posts/2017-10-26-fifaol3/">
+  <meta property="og:site_name" content="Bosscang Blog">
+  <meta property="og:title" content="FIFA Online 3 强化概率模型推导">
+  <meta property="og:description" content="今年4月24日，腾讯游戏公布了 FIFA Online 3 的强化概率（原文链接）。这份公式首先写的十分晦涩，总结下来已经公布的强化概率如下表所示:
+其次，不知是出于什么目的，腾讯没有公布3&#43;2，4&#43;2，4&#43;3，以及5强以上的所有强化概率，因此本文将首先探讨这个游戏背后的强化概率模型，并对5强以上的强化概率进行预测。">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2017-10-26T21:35:40+08:00">
+    <meta property="article:modified_time" content="2017-10-26T21:35:40+08:00">
+
+  <meta itemprop="name" content="FIFA Online 3 强化概率模型推导">
+  <meta itemprop="description" content="今年4月24日，腾讯游戏公布了 FIFA Online 3 的强化概率（原文链接）。这份公式首先写的十分晦涩，总结下来已经公布的强化概率如下表所示:
+其次，不知是出于什么目的，腾讯没有公布3&#43;2，4&#43;2，4&#43;3，以及5强以上的所有强化概率，因此本文将首先探讨这个游戏背后的强化概率模型，并对5强以上的强化概率进行预测。">
+  <meta itemprop="datePublished" content="2017-10-26T21:35:40+08:00">
+  <meta itemprop="dateModified" content="2017-10-26T21:35:40+08:00">
+  <meta itemprop="wordCount" content="283">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FIFA Online 3 强化概率模型推导">
+  <meta name="twitter:description" content="今年4月24日，腾讯游戏公布了 FIFA Online 3 的强化概率（原文链接）。这份公式首先写的十分晦涩，总结下来已经公布的强化概率如下表所示:
+其次，不知是出于什么目的，腾讯没有公布3&#43;2，4&#43;2，4&#43;3，以及5强以上的所有强化概率，因此本文将首先探讨这个游戏背后的强化概率模型，并对5强以上的强化概率进行预测。">
+
+	
+  </head><body class="ma0 avenir bg-near-white development">
+
+    
+   
+  
+
+  <header>
+    <div class="bg-black">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        Bosscang Blog
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+
+    <main class="pb7" role="main">
+      
+  
+  
+  <article class="flex-l mw8 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <aside class="instapaper_ignoref b helvetica tracked ttu">
+          
+        Posts
+      </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">FIFA Online 3 强化概率模型推导</h1>
+      
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2017-10-26T21:35:40+08:00">October 26, 2017</time>
+      
+
+      
+      
+    </header>
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l"><p>今年4月24日，腾讯游戏公布了 FIFA Online 3 的强化概率（<a href="http://eafifa.qq.com/webplat/info/news_version3/6241/6242/6243/m4639/201704/576522.shtml">原文链接</a>）。这份公式首先写的十分晦涩，总结下来已经公布的强化概率如下表所示:</p>
+<p><img src="/img/fifaol3_1.png" alt="enter image description here"></p>
+<p>其次，不知是出于什么目的，腾讯没有公布3+2，4+2，4+3，以及5强以上的所有强化概率，因此本文将首先探讨这个游戏背后的强化概率模型，并对5强以上的强化概率进行预测。</p>
+<h2 id="计算原理">计算原理</h2>
+<p>首先，我们提出一个假设，叫做“成本等价”，即“得到1张高强卡所需消耗的1强卡数量期望与强化路径无关”。举个例子，假如我们有1000张1强卡，想全部强化成3强卡，那么有两种强化路径，一是先全部合成2强卡，再由2强卡与2强卡强化得到3强卡；二是先部分强化成2强卡，然后将2强卡与1强卡强化得到3强卡。分别计算这两种方式：</p>
+<h3 id="路径1">路径1</h3>
+<blockquote>
+<p>将1强卡全部强化为2强，强化500次，成功概率是0.75，可以得到375张2强卡；将2强卡全部强化为3强，强化187.5次，成功概率0.6545，可以得到122.71875张3强卡</p>
+</blockquote>
+<h3 id="路径2">路径2</h3>
+<blockquote>
+<p>将727.27272张1强卡强化为2强，强化363.36363次，成功概率0.75，得到272.72727张2强卡，将这些2强卡与剩下的272.72727张1强卡强化，成功概率0.45，得到122.727张3强卡</p>
+</blockquote>
+<p>可以看到，两种强化方式最终得到的3强卡数量都约等于122.72张（其实严格相等，误差来自于2+2成功概率的不精确），即每得到一张3强卡，大约需要消耗8.15张1强卡，即所谓的成本等价。</p>
+<h2 id="1-5强概率计算">1-5强概率计算</h2>
+<p>在“成本等价”的前提下，只需已知N强卡与1强卡强化的成功概率，就可以计算出N强卡与1~N-1强卡强化的成功概率。</p>
+<p>用 \(P(n,k),1 \le k \lt n \)表示\(n\)强卡与\(k\)强卡强化的成功概率，用 \(f(n) \)表示得到一张n强卡需要消耗的1强卡数量，已知</p>
+$$
+\begin{cases}
+P(1,1)=0.75 \\\\
+P(2,1)=0.45 \\\\
+P(3,1)=0.3 \\\\
+P(4,1)=0.25 \\\\
+f(1)=1
+\end{cases}
+$$<p>假设使用一张 n-1强卡与一张k强卡强化，有\(P(n-1,k)\)的概率强化成功，此时消耗了\(f(n-1)+f(k)\)张1强卡；有\(1-P(n-1,k)\)的概率强化失败，此时已经消耗了\(f(n-1)+f(k)\)张1强卡，但是因为强化失败，为了得到 n 强卡，还需要\(f(n)\)张1强卡。故有</p>
+$$
+f(n)=P(n-1,k) \times (f(n-1) + f(k)) + (1-P(n-1,k)) \times (f(n-1)+f(k)+f(n)) 
+$$<p>即</p>
+$$
+f(n)=f(n-1)+f(k)+(1-P(n-1,k))\times f(n) 
+$$<p>即</p>
+$$
+f(n)={f(n-1)+f(k) \over P(n-1,k)}
+$$<p>计算得</p>
+$$
+\begin{cases}
+f(2)={8 \over 3} \\\\
+f(3)={220 \over 27} \\\\
+f(4)={2470 \over 81} \\\\
+f(5)={10204 \over 81} \\\\
+\end{cases}
+$$<p>以及</p>
+$$
+\begin{cases}
+P(2,2)={36 \over 55} \approx 0.6545 \\\\
+P(3,2)={438 \over 1235} \approx 0.3547 \\\\
+P(3,3)={132 \over 247} \approx 0.5344 \\\\
+P(4,2)={1343 \over 5102} \approx 0.2632 \\\\
+P(4,3)={1565\over 5102} \approx 0.3067 \\\\
+P(4,4)={1235\over 2551} \approx 0.4841 \\\\
+\end{cases}
+$$<p>至此我们计算出了所有5强以内的强化概率</p>
+<p><img src="/img/fifaol3_2.png" alt="enter image description here"></p>
+<h2 id="6-10强概率估测">6-10强概率估测</h2>
+<p>如上文所示，任意强卡与1强卡的强化成功率是游戏运营人员配置，这是不难解释为什么1+1，2+1，3+1，4+1分别是75%，45%，30%，25%这类整数值，而其余概率则根据“成本等价”原则计算。
+因为腾讯没有公布5+1,6+1,7+1,8+1,9+1的概率，这部分内容只能是本人的一些预测。
+显然随着强化等级的提高，与1强卡强化的成功率呈下降趋势，将已有的数据使用乘幂曲线拟合</p>
+<p><img src="/img/fifaol3_3.jpg" alt="enter image description here"></p>
+<p>由此对5~9强卡与1强卡的强化概率进行估算，进一步估算出所有的强化概率</p>
+<p><img src="/img/fifaol3_4.png" alt="enter image description here"></p>
+<h2 id="附1">附1</h2>
+<p>概率计算源码</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Fifaol3</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">double</span><span style="color:#f92672">[][]</span> P <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> <span style="color:#66d9ef">double</span><span style="color:#f92672">[</span>10<span style="color:#f92672">][</span>10<span style="color:#f92672">]</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">double</span><span style="color:#f92672">[]</span> f <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> <span style="color:#66d9ef">double</span><span style="color:#f92672">[</span>11<span style="color:#f92672">]</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">init_P</span>() {
+</span></span><span style="display:flex;"><span>        P<span style="color:#f92672">[</span>1<span style="color:#f92672">][</span>1<span style="color:#f92672">]</span> <span style="color:#f92672">=</span> 0.<span style="color:#a6e22e">75</span>;
+</span></span><span style="display:flex;"><span>        P<span style="color:#f92672">[</span>2<span style="color:#f92672">][</span>1<span style="color:#f92672">]</span> <span style="color:#f92672">=</span> 0.<span style="color:#a6e22e">45</span>;
+</span></span><span style="display:flex;"><span>        P<span style="color:#f92672">[</span>3<span style="color:#f92672">][</span>1<span style="color:#f92672">]</span> <span style="color:#f92672">=</span> 0.<span style="color:#a6e22e">3</span>;
+</span></span><span style="display:flex;"><span>        P<span style="color:#f92672">[</span>4<span style="color:#f92672">][</span>1<span style="color:#f92672">]</span> <span style="color:#f92672">=</span> 0.<span style="color:#a6e22e">25</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">init_f</span>() {
+</span></span><span style="display:flex;"><span>        f<span style="color:#f92672">[</span>1<span style="color:#f92672">]</span> <span style="color:#f92672">=</span> 1;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">calc_P</span>() {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> 5; i <span style="color:#f92672">&lt;=</span> 9; i<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>            P<span style="color:#f92672">[</span>i<span style="color:#f92672">][</span>1<span style="color:#f92672">]</span> <span style="color:#f92672">=</span> 0.<span style="color:#a6e22e">7585</span> <span style="color:#f92672">*</span> Math.<span style="color:#a6e22e">pow</span>(i, <span style="color:#f92672">-</span>0.<span style="color:#a6e22e">809</span>);
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">calc_f</span>() {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> 2; i <span style="color:#f92672">&lt;=</span> 10; i<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>            f<span style="color:#f92672">[</span>i<span style="color:#f92672">]</span> <span style="color:#f92672">=</span> (f<span style="color:#f92672">[</span>i <span style="color:#f92672">-</span> 1<span style="color:#f92672">]</span> <span style="color:#f92672">+</span> f<span style="color:#f92672">[</span>1<span style="color:#f92672">]</span>) <span style="color:#f92672">/</span> P<span style="color:#f92672">[</span>i<span style="color:#f92672">-</span>1<span style="color:#f92672">][</span>1<span style="color:#f92672">]</span>;
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String<span style="color:#f92672">[]</span> args) {
+</span></span><span style="display:flex;"><span>        init_P();
+</span></span><span style="display:flex;"><span>        init_f();
+</span></span><span style="display:flex;"><span>        calc_P();
+</span></span><span style="display:flex;"><span>        calc_f();
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> 1; i <span style="color:#f92672">&lt;=</span> 9; i<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">int</span> j <span style="color:#f92672">=</span> 1; j <span style="color:#f92672">&lt;=</span> i; j<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> (j <span style="color:#f92672">&gt;</span> 1) {P<span style="color:#f92672">[</span>i<span style="color:#f92672">][</span>j<span style="color:#f92672">]</span> <span style="color:#f92672">=</span> (f<span style="color:#f92672">[</span>i<span style="color:#f92672">]</span> <span style="color:#f92672">+</span> f<span style="color:#f92672">[</span>j<span style="color:#f92672">]</span>)<span style="color:#f92672">/</span> f<span style="color:#f92672">[</span>i <span style="color:#f92672">+</span> 1<span style="color:#f92672">]</span> ;}
+</span></span><span style="display:flex;"><span>                System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(String.<span style="color:#a6e22e">format</span>(<span style="color:#e6db74">&#34;卡1: %d 强 + 卡2: %d 强 -------&gt; %.4f%%&#34;</span>, i, j, P<span style="color:#f92672">[</span>i<span style="color:#f92672">][</span>j<span style="color:#f92672">]</span> <span style="color:#f92672">*</span> 100));
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;(注:以上数据中5强开始为预测值,5强内为准确值)&#34;</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="附2">附2</h2>
+<p>不负责任的猜测：腾讯的公示为什么写的这么晦涩，为什么不公布其余强化的概率？因为按照“成本等价”计算，高强中卡等级的提升对成功概率的提升非常微弱，例如7+1到7+4的成功概率几乎是一样的。</p><ul class="pa0">
+  
+</ul>
+<div class="mt6 instapaper_ignoref">
+      
+      
+      </div>
+    </div>
+
+    <aside class="w-30-l mt6-l">
+
+
+
+
+</aside>
+
+  </article>
+
+    </main>
+    <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://localhost:1313/" >
+    &copy;  Bosscang Blog 2025 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>

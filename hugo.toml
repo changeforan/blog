@@ -1,4 +1,16 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://blog.bosscang.com/'
 languageCode = 'en-us'
-title = 'My New Hugo Site'
+title = 'Bosscang Blog'
 theme = 'ananke'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)']]
+[params]
+  math = true
+  recent_posts_number = 999
