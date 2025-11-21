@@ -1,6 +1,5 @@
 +++
 date = '2016-10-10T21:35:40+08:00'
-draft = true
 title = '如何评价 Flappy bird 玩家的游戏水平'
 +++
 

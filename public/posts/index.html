@@ -40,22 +40,6 @@
       <link rel="canonical" href="http://localhost:1313/posts/">
     
 
-    
-      <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-
-<script>
-  MathJax = {
-    tex: {
-      displayMath: [['\\[', '\\]'], ['$$', '$$']],  
-      inlineMath: [['\\(', '\\)']]                  
-    },
-    loader:{
-      load: ['ui/safe']
-    },
-  };
-</script>
-    
-
     <meta property="og:url" content="http://localhost:1313/posts/">
   <meta property="og:site_name" content="Bosscang Blog">
   <meta property="og:title" content="Posts">
@@ -141,7 +125,7 @@
 <blockquote>
 <p>给出2*n + 1 个的数字，除其中一个数字之外其他每个数字均出现两次，找到这个数字。</p>
 </blockquote>
-<p>$ O(N^2) $ 的解法是显而易见的，如果加上时间复杂度 $ O(N) $ 的限制，问题就有些麻烦，好在我们可以使用HashMap来满足要求，但再加上空间复杂度$ O(1) $ 的要求，这道题目就变得棘手了。
+<p>\(O(N^2)\)的解法是显而易见的，如果加上时间复杂度 \(O(N)\)的限制，问题就有些麻烦，好在我们可以使用HashMap来满足要求，但再加上空间复杂度\(O(1)\)的要求，这道题目就变得棘手了。
 此题最常见也是最经典的解法是使用<em>异或</em>运算，这是一个很有技巧的方法，涉及到异或运算的性质，如果你不了解异或运算，那不妨参考下使用分治算法的解法。毕竟相比之下，分治的思想更深入人心。</p>
     </div>
     <a href="/posts/2018-01-07-single-number/" class="ba b--moon-gray bg-light-gray br2 color-inherit dib f7 hover-bg-moon-gray link mt2 ph2 pv1">read more</a>
@@ -161,7 +145,7 @@
     </h1>
     <div class="nested-links f5 lh-copy nested-copy-line-height">
       <p>今年4月24日，腾讯游戏公布了 FIFA Online 3 的强化概率（<a href="http://eafifa.qq.com/webplat/info/news_version3/6241/6242/6243/m4639/201704/576522.shtml">原文链接</a>）。这份公式首先写的十分晦涩，总结下来已经公布的强化概率如下表所示:</p>
-<p>![enter image description here]({{ site.url }}/img/fifaol3_1.png)</p>
+<p><img src="/img/fifaol3_1.png" alt="enter image description here"></p>
 <p>其次，不知是出于什么目的，腾讯没有公布3+2，4+2，4+3，以及5强以上的所有强化概率，因此本文将首先探讨这个游戏背后的强化概率模型，并对5强以上的强化概率进行预测。</p>
     </div>
     <a href="/posts/2017-10-26-fifaol3/" class="ba b--moon-gray bg-light-gray br2 color-inherit dib f7 hover-bg-moon-gray link mt2 ph2 pv1">read more</a>
@@ -186,16 +170,16 @@
 <h2 id="问题描述">问题描述</h2>
 <p>本题介绍了一个很实用的游戏物品获取机制，每当玩家完成一个任务，会有一定的概率获取一件传说装备，虽然题目中是通过完成任务来获取传说装备，但同样适用类似于通过开卡包来获得 SSR 卡的游戏。</p>
 <ul>
-<li>玩家的初始获取概率为 $ P $.</li>
-<li>每失败一次，获取概率会在当前基础上提高 $ Q $ 但最高不会超过$ 100\% $.</li>
-<li>每获得一件传说装备，获取概率变为$ \lfloor {P \over {2^I}} \rfloor $ ，其中$ I $是玩家当前获得的传说装备总数.</li>
+<li>玩家的初始获取概率为 \(P\).</li>
+<li>每失败一次，获取概率会在当前基础上提高 \(Q \)但最高不会超过\(100\%\).</li>
+<li>每获得一件传说装备，获取概率变为\(\lfloor {P \over {2^I}} \rfloor \)，其中\(I\)是玩家当前获得的传说装备总数.</li>
 </ul>
 <p>该机制的特点保证了：</p>
 <ul>
 <li>玩家获取传说装备总是越来越难</li>
 <li>玩家只要不停的完成任务，总是能获取传说装备</li>
 </ul>
-<p>求解，在已知$ P, Q $的情况下，一个玩家集齐$ N $件传说装备所需要完成的任务数的期望值。也就是问一个非洲大酋长要想集齐 SSR，需要开多少个卡包呢。</p>
+<p>求解，在已知\(P, Q\)的情况下，一个玩家集齐\(N\)件传说装备所需要完成的任务数的期望值。也就是问一个非洲大酋长要想集齐 SSR，需要开多少个卡包呢。</p>
     </div>
     <a href="/posts/2017-04-08-lengendaryitems/" class="ba b--moon-gray bg-light-gray br2 color-inherit dib f7 hover-bg-moon-gray link mt2 ph2 pv1">read more</a>
   </div>
@@ -213,8 +197,7 @@
       </a>
     </h1>
     <div class="nested-links f5 lh-copy nested-copy-line-height">
-      <p>![Alt text]({{ site.url }}/img/hearthstone.png)</p>
-<p>某玩家沉迷炉石不能自拔，虽然实力只有贴吧水平。今天他提出了一个小问题：</p>
+      <p>某玩家沉迷炉石不能自拔，虽然实力只有贴吧水平。今天他提出了一个小问题：</p>
 <blockquote>
 <p>&ldquo;如果我的胜率是50%，那我能在竞技场里赢几场？&rdquo;</p>
 </blockquote>
@@ -286,7 +269,7 @@ $$
       </a>
     </h1>
     <div class="nested-links f5 lh-copy nested-copy-line-height">
-      <p>![enter image description here]({{ site.url }}/img/flappybird.jpg)</p>
+      <p><img src="/img/flappybird.jpg" alt="enter image description here"></p>
 <h2 id="问题来源">问题来源：</h2>
 <p><a href="https://en.wikipedia.org/wiki/Flappy_Bird">Flappy bird</a>之类的游戏有一个共同的特点，及玩家的目标是闯过尽量多的关卡，而每个关卡的难度几乎是一样的，不会随着游戏进行显著提高，姑且将此类游戏称之为“连续生存模型”。
 那么如何评价一个玩家的水平呢？此类游戏几乎都使用记录历史最佳成绩的方式，这种方式有很强的刺激作用，不同的玩家之间会比较各自的最佳成绩，而玩家自己则会不断试图突破自己的最佳成绩。
